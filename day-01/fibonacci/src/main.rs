@@ -1,7 +1,17 @@
 // Copyright 2023 Google LLC
 // SPDX-License-Identifier: Apache-2.0
+#[cfg(test)]
+mod tests;
+
+const MAX_FIB_INDEX: u32 = 47;
+fn main() {
+    let n = 20;
+    println!("fib({n}) = {}", fib(n));
+    println!("fib_iterative({n}) = {}", fib_iterative(n));
+}
 
 fn fib(n: u32) -> u32 {
+    ensure_valid_input(n);
     if n < 2 {
         // The base case.
         n
@@ -10,7 +20,9 @@ fn fib(n: u32) -> u32 {
         fib(n - 1) + fib(n - 2)
     }
 }
+
 fn fib_iterative(n: u32) -> u32 {
+    ensure_valid_input(n);
     if n < 2 {
         // The base case.
         return n;
@@ -25,11 +37,7 @@ fn fib_iterative(n: u32) -> u32 {
     }
     res
 }
-fn main() {
-    let n = 20;
-    println!("fib({n}) = {}", fib(n));
-    println!("fib({n}) = {}", fib_iterative(n));
-}
 
-#[cfg(test)]
-mod tests;
+fn ensure_valid_input(input: u32) {
+    assert!(input <= MAX_FIB_INDEX, "Fibonacci overflow");
+}
